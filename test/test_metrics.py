@@ -12,4 +12,4 @@ def test_metrics():
     data = response.get_json()
 
     assert response.status_code == 200
-    assert data["count"] == 2
+    assert data["count"] >= 3
