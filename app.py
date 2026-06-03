@@ -3,10 +3,24 @@ import time
 
 app = Flask(__name__)
 
+counter = 0
+
 @app.route('/time')
 def get_time():
+
+    global counter
+
+    counter += 1
+
     return jsonify({
         "time": int(time.time())
+    })
+
+@app.route('/metrics')
+def metrics():
+
+    return jsonify({
+        "count": counter
     })
 
 if __name__ == '__main__':
